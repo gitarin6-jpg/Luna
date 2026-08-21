@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Eat AI | Record. Eat. Earn.</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    :root {
+      --primary: #ff6b35;
+      --secondary: #ffb703;
+      --dark: #17212b;
+      --green: #16a34a;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --gray: #64748b;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: var(--dark);
+    }
+
+    header {
+      background: var(--dark);
+      color: white;
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    .hero {
+      min-height: 480px;
+      padding: 60px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      background: linear-gradient(135deg, #17212b, #334155);
+      color: white;
+    }
+
+    .hero-text {
+      max-width: 600px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 75px);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--secondary);
+    }
+
+    .hero p {
+      font-size: 19px;
+      line-height: 1.6;
+      color: #dbeafe;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 14px 25px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: white;
+    }
+
+    .hero-food {
+      font-size: 150px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    section {
+      padding: 60px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 12px;
+      font-size: 35px;
+    }
+
+    .section-text {
+      text-align: center;
+      color: var(--gray);
+      margin-bottom: 35px;
+    }
+
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 25px;
+    }
+
+    .task-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      transition: 0.25s;
+    }
+
+    .task-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .food-image {
+      height: 180px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 90px;
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    }
+
+    .task-content {
+      padding: 22px;
+    }
+
+    .task-content h3 {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .rate {
+      font-size: 28px;
+      color: var(--green);
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .task-content p {
+      color: var(--gray);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .dashboard {
+      background: var(--dark);
+      color: white;
+    }
+
+    .dashboard .section-text {
+      color: #cbd5e1;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: #243140;
+      padding: 25px;
+      border-radius: 15px;
+    }
+
+    .stat-card p {
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .stat-card h3 {
+      font-size: 32px;
+      color: var(--secondary);
+    }
+
+    .recording-area {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    #video {
+      width: 100%;
+      max-height: 450px;
+      background: #111;
+      border-radius: 12px;
+    }
+
+    #recordedVideo {
+      width: 100%;
+      max-height: 450px;
+      display: none;
+      margin-top: 15px;
+      border-radius: 12px;
+      background: #111;
+    }
+
+    .record-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .timer-box {
+      margin-top: 18px;
+      background: #fff7ed;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 25px;
+      font-weight: bold;
+      text-align: center;
+      color: var(--primary);
+    }
+
+    .selected-task {
+      background: #ecfdf5;
+      color: #166534;
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 25px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .payment-card {
+      background: white;
+      padding: 28px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .payment-card h3 {
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+
+    .payment-card p {
+      color: var(--gray);
+      margin-bottom: 18px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+
+    .notice {
+      max-width: 900px;
+      margin: 25px auto 0;
+      background: #fff7ed;
+      border-left: 5px solid var(--secondary);
+      padding: 18px;
+      border-radius: 8px;
+      color: #7c2d12;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .status {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .success {
+      background: #dcfce7;
+      color: #166534;
+      display: block;
+    }
+
+    .error {
+      background: #fee2e2;
+      color: #991b1b;
+      display: block;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 14px 5%;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero {
+        text-align: center;
+        flex-direction: column;
+        padding: 60px 6%;
+      }
+
+      .hero-food {
+        font-size: 110px;
+      }
+
+      section {
+        padding: 50px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Eat <span>AI</span> 🍴</div>
+
+  <nav>
+    <a href="#tasks">Tasks</a>
+    <a href="#record">Record</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#payments">Withdraw</a>
+  </nav>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-text">
+    <h1>Record. Eat. <span>Earn.</span></h1>
+
+    <p>
+      Complete food-recording tasks, record your eating experience,
+      submit your video and track your earnings.
+    </p>
+
+    <button class="btn btn-primary"
+            onclick="document.getElementById('tasks').scrollIntoView()">
+      Explore Tasks
+    </button>
+  </div>
+
+  <div class="hero-food">🍲🫓🍚</div>
+
+</section>
+
+
+<!-- TASKS -->
+
+<section id="tasks">
+
+  <h2 class="section-title">Available Eating Tasks</h2>
+
+  <p class="section-text">
+    Select a task and record your eating video.
+  </p>
+
+  <div class="task-grid">
+
+    <!-- UGALI -->
+
+    <div class="task-card">
+
+      <div class="food-image">🍚</div>
+
+      <div class="task-content">
+
+        <h3>Eat Ugali</h3>
+
+        <div class="rate">$20 / hour</div>
+
+        <p>
+          Record a clear video while eating Ugali and complete the
+          instructions shown for the task.
+        </p>
+
+        <button class="btn btn-primary"
+                onclick="selectTask('Eating Ugali', 20)">
+          Start Task
+        </button>
+
+      </div>
+    </div>
+
+
+    <!-- CHAPATI -->
+
+    <div class="task-card">
+
+      <div class="food-image">🫓</div>
+
+      <div class="task-content">
+
+        <h3>Eat Chapati</h3>
+
+        <div class="rate">$15 / hour</div>
+
+        <p>
+          Record your Chapati eating task according to the task
+          instructions and submit your video.
+        </p>
+
+        <button class="btn btn-primary"
+                onclick="selectTask('Eating Chapati', 15)">
+          Start Task
+        </button>
+
+      </div>
+    </div>
+
+
+    <!-- GITHERI -->
+
+    <div class="task-card">
+
+      <div class="food-image">🥘</div>
+
+      <div class="task-content">
+
+        <h3>Eat Githeri</h3>
+
+        <div class="rate">$40 / hour</div>
+
+        <p>
+          Complete the Githeri eating recording task and earn based
+          on approved recorded time.
+        </p>
+
+        <button class="btn btn-primary"
+                onclick="selectTask('Eating Githeri', 40)">
+          Start Task
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- RECORD -->
+
+<section id="record">
+
+  <h2 class="section-title">Record Your Task</h2>
+
+  <p class="section-text">
+    Select a task first, then allow camera access.
+  </p>
+
+  <div class="recording-area">
+
+    <div class="selected-task" id="selectedTask">
+      No task selected.
+    </div>
+
+    <video id="video" autoplay muted playsinline></video>
+
+    <video id="recordedVideo" controls></video>
+
+    <div class="timer-box">
+      ⏱️ <span id="timer">00:00:00</span>
+    </div>
+
+    <div class="record-controls">
+
+      <button class="btn btn-green" onclick="startCamera()">
+        📷 Open Camera
+      </button>
+
+      <button class="btn btn-primary" onclick="startRecording()">
+        🔴 Start Recording
+      </button>
+
+      <button class="btn" onclick="stopRecording()">
+        ⏹ Stop Recording
+      </button>
+
+      <button class="btn btn-green" onclick="submitTask()">
+        📤 Submit Task
+      </button>
+
+    </div>
+
+    <div id="recordStatus" class="status"></div>
+
+  </div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="dashboard">
+
+  <h2 class="section-title">Your Dashboard</h2>
+
+  <p class="section-text">
+    Demo earnings are calculated from your selected task and recorded time.
+  </p>
+
+  <div class="dashboard-grid">
+
+    <div class="stat-card">
+      <p>Selected Task</p>
+      <h3 id="dashTask">None</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Hourly Rate</p>
+      <h3 id="dashRate">$0</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Recorded Time</p>
+      <h3 id="dashTime">0 min</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Estimated Earnings</p>
+      <h3 id="earnings">$0.00</h3>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PAYMENTS -->
+
+<section id="payments">
+
+  <h2 class="section-title">Withdraw Earnings</h2>
+
+  <p class="section-text">
+    Choose your preferred withdrawal method.
+  </p>
+
+  <div class="payment-grid">
+
+    <!-- PAYPAL -->
+
+    <div class="payment-card">
+
+      <h3>PayPal 💳</h3>
+
+      <p>
+        Enter your PayPal email to request a withdrawal.
+      </p>
+
+      <input
+        type="email"
+        id="paypalEmail"
+        placeholder="your-paypal@email.com"
+      >
+
+      <button class="btn btn-primary"
+              onclick="withdraw('PayPal')">
+        Withdraw to PayPal
+      </button>
+
+      <div id="paypalStatus" class="status"></div>
+
+    </div>
+
+
+    <!-- MPESA -->
+
+    <div class="payment-card">
+
+      <h3>M-PESA 📱</h3>
+
+      <p>
+        Enter your Kenyan M-PESA phone number.
+      </p>
+
+      <input
+        type="tel"
+        id="mpesaNumber"
+        placeholder="2547XXXXXXXX"
+      >
+
+      <button class="btn btn-green"
+              onclick="withdraw('M-PESA')">
+        Withdraw to M-PESA
+      </button>
+
+      <div id="mpesaStatus" class="status"></div>
+
+    </div>
+
+  </div>
+
+  <div class="notice">
+    <strong>Demo notice:</strong>
+    This version does not send real money. A production version needs
+    user authentication, a database, video storage, task approval,
+    fraud prevention and secure server-side PayPal/M-PESA integrations.
+  </div>
+
+</section>
+
+
+<footer>
+
+  <h3>Eat AI 🍴</h3>
+
+  <br>
+
+  <p>
+    Record responsibly. Earnings should only be credited after valid
+    task review and approval.
+  </p>
+
+  <br>
+
+  <p>© 2026 Eat AI. All rights reserved.</p>
+
+</footer>
+
+
+<script>
+
+  let selectedTaskName = "";
+  let selectedRate = 0;
+
+  let stream = null;
+  let mediaRecorder = null;
+  let recordedChunks = [];
+
+  let recordingSeconds = 0;
+  let timerInterval = null;
+  let recordingStartTime = null;
+
+
+  /* SELECT TASK */
+
+  function selectTask(name, rate) {
+
+    selectedTaskName = name;
+    selectedRate = rate;
+
+    document.getElementById("selectedTask").innerHTML =
+      "✅ Selected: " + name + " — $" + rate + " per hour";
+
+    document.getElementById("dashTask").innerText = name;
+    document.getElementById("dashRate").innerText =
+      "$" + rate + "/hr";
+
+    document.getElementById("record")
+      .scrollIntoView({ behavior: "smooth" });
+
+  }
+
+
+  /* OPEN CAMERA */
+
+  async function startCamera() {
+
+    const status =
+      document.getElementById("recordStatus");
+
+    try {
+
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+      }
+
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: "user"
+        },
+        audio: true
+      });
+
+      document.getElementById("video").srcObject = stream;
+
+      status.className = "status success";
+
+      status.innerText =
+        "Camera is ready. You can start recording.";
+
+    }
+
+    catch (error) {
+
+      status.className = "status error";
+
+      status.innerText =
+        "Camera access failed. Please allow camera and microphone permissions.";
+
+    }
+
+  }
+
+
+  /* START RECORDING */
+
+  function startRecording() {
+
+    const status =
+      document.getElementById("recordStatus");
+
+    if (!selectedTaskName) {
+
+      status.className = "status error";
+
+      status.innerText =
+        "Please select an eating task first.";
+
+      return;
+
+    }
+
+
+    if (!stream) {
+
+      status.className = "status error";
+
+      status.innerText =
+        "Please open the camera first.";
+
+      return;
+
+    }
+
+
+    recordedChunks = [];
+
+    try {
+
+      mediaRecorder = new MediaRecorder(stream);
+
+      mediaRecorder.ondataavailable = event => {
+
+        if (event.data.size > 0) {
+
+          recordedChunks.push(event.data);
+
+        }
+
+      };
+
+
+      mediaRecorder.onstop = () => {
+
+        const blob = new Blob(
+          recordedChunks,
+          { type: "video/webm" }
+        );
+
+        const url =
+          URL.createObjectURL(blob);
+
+        const recordedVideo =
+          document.getElementById("recordedVideo");
+
+        recordedVideo.src = url;
+
+        recordedVideo.style.display = "block";
+
+      };
+
+
+      mediaRecorder.start();
+
+      recordingStartTime = Date.now();
+
+      timerInterval = setInterval(() => {
+
+        recordingSeconds =
+          Math.floor(
+            (Date.now() - recordingStartTime) / 1000
+          );
+
+        updateTimer();
+
+        calculateEarnings();
+
+      }, 1000);
+
+
+      status.className = "status success";
+
+      status.innerText =
+        "🔴 Recording started.";
+
+    }
+
+    catch (error) {
+
+      status.className = "status error";
+
+      status.innerText =
+        "Recording is not supported by this browser.";
+
+    }
+
+  }
+
+
+  /* STOP RECORDING */
+
+  function stopRecording() {
+
+    const status =
+      document.getElementById("recordStatus");
+
+    if (
+      mediaRecorder &&
+      mediaRecorder.state === "recording"
+    ) {
+
+      mediaRecorder.stop();
+
+      clearInterval(timerInterval);
+
+      calculateEarnings();
+
+      status.className = "status success";
+
+      status.innerText =
+        "Recording stopped. Review your video and submit the task.";
+
+    }
+
+    else {
+
+      status.className = "status error";
+
+      status.innerText =
+        "No active recording.";
+
+    }
+
+  }
+
+
+  /* TIMER */
+
+  function updateTimer() {
+
+    const hours =
+      Math.floor(recordingSeconds / 3600);
+
+    const minutes =
+      Math.floor(
+        (recordingSeconds % 3600) / 60
+      );
+
+    const seconds =
+      recordingSeconds % 60;
+
+
+    document.getElementById("timer").innerText =
+      String(hours).padStart(2, "0") +
+      ":" +
+      String(minutes).padStart(2, "0") +
+      ":" +
+      String(seconds).padStart(2, "0");
+
+
+    document.getElementById("dashTime").innerText =
+      minutes + " min";
+
+  }
+
+
+  /* CALCULATE EARNINGS */
+
+  function calculateEarnings() {
+
+    if (!selectedRate) return;
+
+    const hours =
+      recordingSeconds / 3600;
+
+    const amount =
+      hours * selectedRate;
+
+    document.getElementById("earnings").innerText =
+      "$" + amount.toFixed(2);
+
+  }
+
+
+  /* SUBMIT TASK */
+
+  function submitTask() {
+
+    const status =
+      document.getElementById("recordStatus");
+
+    if (!selectedTaskName) {
+
+      status.className = "status error";
+
+      status.innerText =
+        "Select a task before submitting.";
+
+      return;
+
+    }
+
+
+    if (recordedChunks.length === 0) {
+
+      status.className = "status error";
+
+      status.innerText =
+        "Please record a video before submitting.";
+
+      return;
+
+    }
+
+
+    status.className = "status success";
+
+    status.innerText =
+      "✅ Demo submission successful! In the real website, your video would now be uploaded securely for review.";
+
+  }
+
+
+  /* WITHDRAW */
+
+  function withdraw(method) {
+
+    const amountText =
+      document.getElementById("earnings").innerText;
+
+    const amount =
+      parseFloat(
+        amountText.replace("$", "")
+      );
+
+
+    const statusId =
+      method === "PayPal"
+        ? "paypalStatus"
+        : "mpesaStatus";
+
+
+    const status =
+      document.getElementById(statusId);
+
+
+    if (amount <= 0 || isNaN(amount)) {
+
+      status.className = "status error";
+
+      status.innerText =
+        "You need approved earnings before requesting withdrawal.";
+
+      return;
+
+    }
+
+
+    if (method === "PayPal") {
+
+      const email =
+        document.getElementById("paypalEmail").value;
+
+      if (!email || !email.includes("@")) {
+
+        status.className = "status error";
+
+        status.innerText =
+          "Please enter a valid PayPal email.";
+
+        return;
+
+      }
+
+    }
+
+
+    if (method === "M-PESA") {
+
+      const number =
+        document.getElementById("mpesaNumber").value
+          .replace(/\s/g, "");
+
+      if (
+        number.length < 10 ||
+        !number.startsWith("254")
+      ) {
+
+        status.className = "status error";
+
+        status.innerText =
+          "Use a valid format such as 2547XXXXXXXX.";
+
+        return;
+
+      }
+
+    }
+
+
+    status.className = "status success";
+
+    status.innerText =
+      "Demo withdrawal request for " +
+      amountText +
+      " to " +
+      method +
+      " created. Connect your secure backend to process real payments.";
+
+  }
+
+</script>
+
+</body>
+</html>
